@@ -8,10 +8,10 @@ import { UserPlus, Users, Download } from 'lucide-react';
  */
 export default function QuickActions() {
   return (
-    <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
+    <div className="bg-white dark:bg-gray-800 transition-colors duration-200 rounded-xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm">
       <div className="mb-4">
-        <h3 className="text-lg font-semibold text-slate-900">Quick Actions</h3>
-        <p className="text-sm text-slate-500">Frequently used tools</p>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Quick Actions</h3>
+        <p className="text-sm text-gray-500 dark:text-gray-400">Frequently used tools</p>
       </div>
       
       <div className="space-y-3">
@@ -20,12 +20,12 @@ export default function QuickActions() {
           <span>Add New Lead</span>
         </button>
         
-        <button className="w-full flex items-center justify-center space-x-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-4 py-2.5 rounded-lg font-medium transition-colors cursor-pointer">
+        <button className="w-full flex items-center justify-center space-x-2 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 px-4 py-2.5 rounded-lg font-medium transition-colors cursor-pointer">
           <Users size={18} />
           <span>View All Leads</span>
         </button>
         
-        <button className="w-full flex items-center justify-center space-x-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-4 py-2.5 rounded-lg font-medium transition-colors cursor-pointer">
+        <button className="w-full flex items-center justify-center space-x-2 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 px-4 py-2.5 rounded-lg font-medium transition-colors cursor-pointer">
           <Download size={18} />
           <span>Export Data</span>
         </button>

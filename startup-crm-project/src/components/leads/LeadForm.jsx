@@ -64,24 +64,24 @@ export default function LeadForm({ initialData = null, onSubmit, onCancel }) {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-xl w-full max-w-md mx-auto overflow-hidden">
-      <div className="flex justify-between items-center p-6 border-b border-slate-100">
-        <h2 className="text-xl font-semibold text-slate-900">
+    <div className="bg-white dark:bg-gray-800 transition-colors duration-200 md:rounded-xl md:shadow-xl w-full h-full md:h-auto max-w-md md:max-w-lg mx-auto flex flex-col">
+      <div className="flex justify-between items-center p-6 border-b border-gray-100 dark:border-gray-800">
+        <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
           {initialData ? 'Edit Lead' : 'Add New Lead'}
         </h2>
         <button 
           onClick={onCancel}
-          className="text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+          className="text-gray-500 dark:text-gray-400 dark:text-gray-400 hover:text-gray-600 dark:text-gray-300 transition-colors cursor-pointer"
           aria-label="Close form"
         >
           <X size={24} />
         </button>
       </div>
 
-      <form onSubmit={handleSubmit} className="p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="p-6 space-y-4 flex-1 overflow-y-auto">
         {/* Name */}
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
             Name <span className="text-red-500">*</span>
           </label>
           <input
@@ -90,8 +90,8 @@ export default function LeadForm({ initialData = null, onSubmit, onCancel }) {
             type="text"
             value={formData.name}
             onChange={handleChange}
-            className={`w-full px-3 py-2 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white ${
-              errors.name ? 'border-red-300' : 'border-slate-300'
+            className={`w-full px-3 py-3 min-h-[44px] border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-800 transition-colors duration-200 ${
+              errors.name ? 'border-red-300' : 'border-gray-300'
             }`}
             placeholder="John Doe"
           />
@@ -100,7 +100,7 @@ export default function LeadForm({ initialData = null, onSubmit, onCancel }) {
 
         {/* Company */}
         <div>
-          <label htmlFor="company" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="company" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
             Company <span className="text-red-500">*</span>
           </label>
           <input
@@ -109,8 +109,8 @@ export default function LeadForm({ initialData = null, onSubmit, onCancel }) {
             type="text"
             value={formData.company}
             onChange={handleChange}
-            className={`w-full px-3 py-2 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white ${
-              errors.company ? 'border-red-300' : 'border-slate-300'
+            className={`w-full px-3 py-3 min-h-[44px] border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-800 transition-colors duration-200 ${
+              errors.company ? 'border-red-300' : 'border-gray-300'
             }`}
             placeholder="Acme Corp"
           />
@@ -119,7 +119,7 @@ export default function LeadForm({ initialData = null, onSubmit, onCancel }) {
 
         {/* Email */}
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
             Email <span className="text-red-500">*</span>
           </label>
           <input
@@ -128,8 +128,8 @@ export default function LeadForm({ initialData = null, onSubmit, onCancel }) {
             type="email"
             value={formData.email}
             onChange={handleChange}
-            className={`w-full px-3 py-2 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white ${
-              errors.email ? 'border-red-300' : 'border-slate-300'
+            className={`w-full px-3 py-3 min-h-[44px] border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-800 transition-colors duration-200 ${
+              errors.email ? 'border-red-300' : 'border-gray-300'
             }`}
             placeholder="john@example.com"
           />
@@ -138,7 +138,7 @@ export default function LeadForm({ initialData = null, onSubmit, onCancel }) {
 
         {/* Phone */}
         <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
             Phone
           </label>
           <input
@@ -147,7 +147,7 @@ export default function LeadForm({ initialData = null, onSubmit, onCancel }) {
             type="tel"
             value={formData.phone}
             onChange={handleChange}
-            className="w-full px-3 py-2 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+            className="w-full px-3 py-3 min-h-[44px] border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-800 transition-colors duration-200"
             placeholder="+1 (555) 000-0000"
           />
         </div>
@@ -155,7 +155,7 @@ export default function LeadForm({ initialData = null, onSubmit, onCancel }) {
         <div className="grid grid-cols-2 gap-4">
           {/* Status */}
           <div>
-            <label htmlFor="status" className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="status" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               Status
             </label>
             <select
@@ -163,7 +163,7 @@ export default function LeadForm({ initialData = null, onSubmit, onCancel }) {
               name="status"
               value={formData.status}
               onChange={handleChange}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+              className="w-full px-3 py-3 min-h-[44px] border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-800 transition-colors duration-200"
             >
               {STATUS_OPTIONS.map(opt => (
                 <option key={opt} value={opt}>{opt}</option>
@@ -173,7 +173,7 @@ export default function LeadForm({ initialData = null, onSubmit, onCancel }) {
 
           {/* Source */}
           <div>
-            <label htmlFor="source" className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="source" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               Source
             </label>
             <select
@@ -181,7 +181,7 @@ export default function LeadForm({ initialData = null, onSubmit, onCancel }) {
               name="source"
               value={formData.source}
               onChange={handleChange}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+              className="w-full px-3 py-3 min-h-[44px] border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-800 transition-colors duration-200"
             >
               {SOURCE_OPTIONS.map(opt => (
                 <option key={opt} value={opt}>{opt}</option>
@@ -191,17 +191,17 @@ export default function LeadForm({ initialData = null, onSubmit, onCancel }) {
         </div>
 
         {/* Actions */}
-        <div className="pt-4 flex justify-end space-x-3 border-t border-slate-100 mt-6">
+        <div className="pt-4 flex justify-end space-x-3 border-t border-gray-100 dark:border-gray-800 mt-6">
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 border border-slate-300 rounded-lg transition-colors cursor-pointer"
+            className="px-4 py-3 min-h-[44px] w-full sm:w-auto text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors shadow-sm cursor-pointer"
+            className="px-4 py-3 min-h-[44px] w-full sm:w-auto text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors shadow-sm cursor-pointer"
           >
             {initialData ? 'Update Lead' : 'Create Lead'}
           </button>

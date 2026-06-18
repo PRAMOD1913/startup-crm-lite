@@ -15,12 +15,12 @@ export default function NotFound() {
       </div>
       
       {/* 404 Heading */}
-      <h1 className="text-6xl font-bold text-white mb-2 tracking-tighter">404</h1>
+      <h1 className="text-6xl font-bold text-gray-900 dark:text-white mb-2 tracking-tighter">404</h1>
       {/* Title */}
-      <h2 className="text-2xl font-semibold text-slate-300 mb-6 text-center">Page Not Found</h2>
+      <h2 className="text-2xl font-semibold text-gray-600 dark:text-gray-300 dark:text-gray-300 mb-6 text-center">Page Not Found</h2>
       
       {/* Description text */}
-      <p className="text-slate-400 max-w-md text-center mb-8 text-lg">
+      <p className="text-gray-500 dark:text-gray-400 dark:text-gray-400 max-w-md text-center mb-8 text-lg">
         Oops! The page you are looking for doesn't exist or has been moved.
       </p>
       

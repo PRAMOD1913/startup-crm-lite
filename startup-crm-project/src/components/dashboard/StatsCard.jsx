@@ -24,20 +24,20 @@ export default function StatsCard({ title, value, icon, change, color = 'primary
   const iconClass = colorStyles[color] || colorStyles.primary;
   
   return (
-    <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+    <div className="bg-white dark:bg-gray-800 transition-colors duration-200 rounded-xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow">
       <div className="flex items-start justify-between mb-4">
-        <h3 className="text-sm font-medium text-slate-500 truncate mr-2">{title}</h3>
+        <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 truncate mr-2">{title}</h3>
         <div className={`p-2 rounded-lg flex-shrink-0 ${iconClass}`}>
           {icon}
         </div>
       </div>
       <div className="flex items-baseline justify-between flex-wrap gap-2">
-        <div className="text-3xl font-bold text-slate-900 truncate max-w-full">{value}</div>
+        <div className="text-3xl font-bold text-gray-900 dark:text-white truncate max-w-full">{value}</div>
         <div className={`flex items-center text-sm font-medium whitespace-nowrap ${isPositive ? 'text-green-600' : 'text-red-600'}`}>
           {isPositive ? '+' : ''}{change}%
         </div>
       </div>
-      <p className="text-xs text-slate-500 mt-1">vs last month</p>
+      <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">vs last month</p>
     </div>
   );
 }

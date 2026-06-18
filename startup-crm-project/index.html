@@ -7,6 +7,19 @@
     <title>startup-crm-project</title>
   </head>
   <body>
+    <script>
+      (function() {
+        try {
+          var savedTheme = localStorage.getItem('startup_crm_theme');
+          var isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

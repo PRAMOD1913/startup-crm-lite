@@ -13,10 +13,10 @@ import StatusBadge from './StatusBadge';
  */
 export default function LeadTable({ leads, onEdit, onDelete }) {
   return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div className="bg-white dark:bg-gray-800 transition-colors duration-200 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm whitespace-nowrap">
-          <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+          <thead className="bg-gray-50 dark:bg-gray-900 text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
             <tr>
               <th className="px-6 py-4 font-medium">Name</th>
               <th className="px-6 py-4 font-medium">Company</th>
@@ -27,25 +27,25 @@ export default function LeadTable({ leads, onEdit, onDelete }) {
               <th className="px-6 py-4 font-medium text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody className="divide-y divide-gray-200">
             {leads.length === 0 ? (
               <tr>
-                <td colSpan="7" className="px-6 py-8 text-center text-slate-500">
+                <td colSpan="7" className="px-6 py-8 text-center text-gray-500 dark:text-gray-400">
                   No leads found. Add a new lead to get started.
                 </td>
               </tr>
             ) : (
               leads.map((lead) => (
-                <tr key={lead.id} className="hover:bg-slate-50 transition-colors group">
-                  <td className="px-6 py-4 font-medium text-slate-900">{lead.name}</td>
-                  <td className="px-6 py-4 text-slate-600">{lead.company}</td>
+                <tr key={lead.id} className="hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors group">
+                  <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">{lead.name}</td>
+                  <td className="px-6 py-4 text-gray-600 dark:text-gray-300">{lead.company}</td>
                   <td className="px-6 py-4">
                     <StatusBadge status={lead.status} />
                   </td>
-                  <td className="px-6 py-4 text-slate-600">{lead.email}</td>
-                  <td className="px-6 py-4 text-slate-600">{lead.source}</td>
-                  <td className="px-6 py-4 text-slate-600">
-                    {new Date(lead.dateAdded).toLocaleDateString(undefined, { 
+                  <td className="px-6 py-4 text-gray-600 dark:text-gray-300">{lead.email}</td>
+                  <td className="px-6 py-4 text-gray-600 dark:text-gray-300">{lead.source}</td>
+                  <td className="px-6 py-4 text-gray-600 dark:text-gray-300 whitespace-nowrap">
+                    {new Date(lead.createdAt).toLocaleDateString(undefined, { 
                       month: 'short', 
                       day: 'numeric', 
                       year: 'numeric' 
@@ -55,7 +55,7 @@ export default function LeadTable({ leads, onEdit, onDelete }) {
                     <div className="flex justify-end space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
                       <button 
                         onClick={() => onEdit(lead)}
-                        className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-gray-700 dark:hover:text-blue-400 rounded-lg transition-colors cursor-pointer"
                         title="Edit"
                         aria-label={`Edit ${lead.name}`}
                       >
@@ -63,7 +63,7 @@ export default function LeadTable({ leads, onEdit, onDelete }) {
                       </button>
                       <button 
                         onClick={() => onDelete(lead.id)}
-                        className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-gray-700 dark:hover:text-red-400 rounded-lg transition-colors cursor-pointer"
                         title="Delete"
                         aria-label={`Delete ${lead.name}`}
                       >

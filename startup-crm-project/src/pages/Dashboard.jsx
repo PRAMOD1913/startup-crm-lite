@@ -1,6 +1,7 @@
 import React from 'react';
 import { Users, DollarSign, Activity, TrendingUp, Award } from 'lucide-react';
 import StatsCard from '../components/dashboard/StatsCard';
+import { useLeads } from '../context/LeadContext';
 import PipelineOverview from '../components/dashboard/PipelineOverview';
 import RecentLeads from '../components/dashboard/RecentLeads';
 import QuickActions from '../components/dashboard/QuickActions';
@@ -12,31 +13,22 @@ import QuickActions from '../components/dashboard/QuickActions';
  * @returns {JSX.Element} The Dashboard page.
  */
 export default function Dashboard() {
-  // Sample data for Phase 8 integration preparation
-  const sampleLeads = [
-    { id: '1', name: 'Ramesh💻', company: 'TechCorp', status: 'new', dateAdded: '2023-10-25T10:00:00Z' },
-    { id: '2', name: 'Suresh', company: 'Global Industries', status: 'contacted', dateAdded: '2023-10-24T14:30:00Z' },
-    { id: '3', name: 'Mahesh', company: 'Startup Inc', status: 'proposal', dateAdded: '2023-10-22T09:15:00Z' },
-    { id: '4', name: 'Mallesh', company: 'Amazonia', status: 'won', dateAdded: '2023-10-20T16:45:00Z' },
-    { id: '5', name: 'Mukesh', company: 'Wright Co', status: 'qualified', dateAdded: '2023-10-26T11:20:00Z' },
-    { id: '6', name: 'Kamesh', company: 'Shameless LLC', status: 'new', dateAdded: '2023-10-26T08:00:00Z' },
-    { id: '7', name: 'Kamalesh', company: 'Mad Max Corp', status: 'lost', dateAdded: '2023-10-15T13:00:00Z' },
-  ];
+  const { leads } = useLeads();
 
   return (
-    <div className="min-h-screen bg-slate-50 p-6 lg:p-8 font-sans text-slate-900">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6 lg:p-8 font-sans text-gray-900 dark:text-white">
       <div className="max-w-7xl mx-auto space-y-6">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
-            <p className="text-slate-500 mt-1">Welcome back! Here's what's happening today.</p>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
+            <p className="text-gray-500 dark:text-gray-400 mt-1">Welcome back! Here's what's happening today.</p>
           </div>
         </div>
 
         {/* Stats Grid - Responsive wrap */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
           <StatsCard 
             title="Total Leads" 
             value="1,284" 
@@ -75,12 +67,12 @@ export default function Dashboard() {
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           
-          {/* Left Column (spans 2 on desktop) */}
-          <div className="lg:col-span-2 space-y-6">
-            <PipelineOverview leads={sampleLeads} />
-            <RecentLeads leads={sampleLeads} />
+          {/* Left Column */}
+          <div className="space-y-6">
+            <PipelineOverview leads={leads} />
+            <RecentLeads leads={leads} />
           </div>
           
           {/* Right Column (spans 1 on desktop) */}
@@ -88,14 +80,14 @@ export default function Dashboard() {
             <QuickActions />
             
             {/* Optional extra widget space filler */}
-            <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-              <h3 className="text-lg font-semibold text-slate-900 mb-4">System Status</h3>
+            <div className="bg-white dark:bg-gray-800 transition-colors duration-200 rounded-xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">System Status</h3>
               <div className="flex items-center space-x-3 text-sm">
                 <span className="relative flex h-3 w-3">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
                 </span>
-                <span className="text-slate-600 font-medium">All systems operational</span>
+                <span className="text-gray-600 dark:text-gray-300 font-medium">All systems operational</span>
               </div>
             </div>
           </div>

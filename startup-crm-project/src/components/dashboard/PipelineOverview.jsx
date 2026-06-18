@@ -10,12 +10,12 @@ import React from 'react';
 export default function PipelineOverview({ leads = [] }) {
   // Define statuses and their corresponding colors
   const statuses = [
-    { id: 'new', label: 'New', color: 'bg-blue-500' },
-    { id: 'contacted', label: 'Contacted', color: 'bg-amber-500' },
-    { id: 'qualified', label: 'Qualified', color: 'bg-purple-500' },
-    { id: 'proposal', label: 'Proposal', color: 'bg-indigo-500' },
-    { id: 'won', label: 'Won', color: 'bg-green-500' },
-    { id: 'lost', label: 'Lost', color: 'bg-red-500' },
+    { id: 'New', label: 'New', color: 'bg-blue-500' },
+    { id: 'Contacted', label: 'Contacted', color: 'bg-amber-500' },
+    { id: 'Meeting Scheduled', label: 'Meeting Scheduled', color: 'bg-purple-500' },
+    { id: 'Proposal Sent', label: 'Proposal Sent', color: 'bg-indigo-500' },
+    { id: 'Won', label: 'Won', color: 'bg-green-500' },
+    { id: 'Lost', label: 'Lost', color: 'bg-red-500' },
   ];
 
   const total = leads.length || 1; // prevent division by zero
@@ -30,14 +30,14 @@ export default function PipelineOverview({ leads = [] }) {
   });
 
   return (
-    <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
+    <div className="bg-white dark:bg-gray-800 transition-colors duration-200 rounded-xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm">
       <div className="mb-4">
-        <h3 className="text-lg font-semibold text-slate-900">Pipeline Overview</h3>
-        <p className="text-sm text-slate-500">Current leads by stage</p>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Pipeline Overview</h3>
+        <p className="text-sm text-gray-500 dark:text-gray-400">Current leads by stage</p>
       </div>
 
       {/* Visual Bar */}
-      <div className="h-4 flex rounded-full overflow-hidden mb-6 bg-slate-100">
+      <div className="h-4 flex rounded-full overflow-hidden mb-6 bg-gray-100">
         {statusCounts.map((status) => (
           status.count > 0 && (
             <div 
@@ -56,9 +56,9 @@ export default function PipelineOverview({ leads = [] }) {
           <div key={status.id} className="flex flex-col">
             <div className="flex items-center space-x-2 mb-1">
               <span className={`w-3 h-3 rounded-full ${status.color}`}></span>
-              <span className="text-xs font-medium text-slate-600">{status.label}</span>
+              <span className="text-xs font-medium text-gray-600 dark:text-gray-300">{status.label}</span>
             </div>
-            <span className="text-lg font-semibold text-slate-900">{status.count}</span>
+            <span className="text-lg font-semibold text-gray-900 dark:text-white">{status.count}</span>
           </div>
         ))}
       </div>

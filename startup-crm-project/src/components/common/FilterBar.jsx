@@ -37,7 +37,7 @@ export default function FilterBar({ activeFilter, onFilterChange, leads }) {
             className={`px-3 py-1.5 rounded-lg text-sm font-medium border transition-all duration-200 cursor-pointer ${
               isActive
                 ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-blue-600'
+                : 'bg-white dark:bg-gray-800 transition-colors duration-200 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-blue-300 hover:text-blue-600'
             }`}
           >
             {filter} ({counts[filter]})
