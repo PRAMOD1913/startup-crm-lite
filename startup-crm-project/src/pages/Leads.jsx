@@ -1,4 +1,5 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import toast, { Toaster } from 'react-hot-toast';
 import { Plus, LayoutGrid, List as ListIcon } from 'lucide-react';
 import { useLeads } from '../context/LeadContext';
@@ -17,6 +18,8 @@ import EmptyState from '../components/common/EmptyState';
  */
 export default function Leads() {
   const { leads, addLead, updateLead, deleteLead } = useLeads();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedLead, setSelectedLead] = useState(null);
@@ -24,6 +27,15 @@ export default function Leads() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [sortBy, setSortBy] = useState('newest');
   const [viewMode, setViewMode] = useState('list');
+
+  useEffect(() => {
+    if (location.state?.openNewLeadModal) {
+      setSelectedLead(null);
+      setIsModalOpen(true);
+      // Clear state so a reload doesn't re-open the modal
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+  }, [location.state, location.pathname, navigate]);
 
   const openModal = (lead = null) => {
     setSelectedLead(lead);

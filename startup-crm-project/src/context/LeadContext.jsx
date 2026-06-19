@@ -1,4 +1,5 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
+import { useNotification } from './NotificationContext';
 
 /**
  * @typedef {Object} Lead
@@ -21,6 +22,7 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 const LeadContext = createContext(null);
 
 export function LeadProvider({ children }) {
+  const { addNotification } = useNotification();
   const [leads, setLeads] = useState(() => {
     const savedLeads = localStorage.getItem('startup_crm_leads');
     if (savedLeads) {
@@ -66,6 +68,7 @@ export function LeadProvider({ children }) {
       createdAt: new Date().toISOString(),
     };
     setLeads((prev) => [newLead, ...prev]);
+    addNotification('create', `New lead '${leadData.name}' was added.`);
   };
 
   /**
@@ -74,9 +77,13 @@ export function LeadProvider({ children }) {
    * @param {Partial<Lead>} updates 
    */
   const updateLead = (id, updates) => {
-    setLeads((prev) =>
-      prev.map((lead) => (lead.id === id ? { ...lead, ...updates } : lead))
-    );
+    setLeads((prev) => {
+      const existingLead = prev.find((l) => l.id === id);
+      if (existingLead) {
+        addNotification('update', `Lead '${existingLead.name}' was updated.`);
+      }
+      return prev.map((lead) => (lead.id === id ? { ...lead, ...updates } : lead));
+    });
   };
 
   /**
@@ -84,7 +91,13 @@ export function LeadProvider({ children }) {
    * @param {string} id 
    */
   const deleteLead = (id) => {
-    setLeads((prev) => prev.filter((lead) => lead.id !== id));
+    setLeads((prev) => {
+      const existingLead = prev.find((l) => l.id === id);
+      if (existingLead) {
+        addNotification('delete', `Lead '${existingLead.name}' was deleted.`);
+      }
+      return prev.filter((lead) => lead.id !== id);
+    });
   };
 
   /**

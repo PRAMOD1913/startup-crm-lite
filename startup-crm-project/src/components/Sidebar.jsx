@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { LayoutDashboard, Users, BarChart2, Sun, Moon, Menu, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import NotificationBell from './common/NotificationBell';
 
 export default function Sidebar() {
   const { isDarkMode, toggleTheme } = useTheme();
@@ -19,13 +20,16 @@ export default function Sidebar() {
             Startup CRM
           </span>
         </div>
-        <button 
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="p-2 -mr-2 text-slate-600 dark:text-slate-300 min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
-          aria-label="Toggle Menu"
-        >
-          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        <div className="flex items-center gap-1">
+          <NotificationBell align="right" />
+          <button 
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="p-2 -mr-2 text-slate-600 dark:text-slate-300 min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+            aria-label="Toggle Menu"
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </header>
 
       {/* Mobile Slide-out Menu (for secondary items) */}
@@ -121,6 +125,9 @@ export default function Sidebar() {
         </div>
         
         <div className="p-4 border-t border-slate-200 dark:border-slate-700/50 flex flex-col gap-2">
+          <div className="flex lg:justify-start justify-center w-full">
+            <NotificationBell align="left" />
+          </div>
           <button 
             onClick={toggleTheme}
             className="flex items-center lg:justify-start justify-center gap-3 px-3 lg:px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors w-full cursor-pointer min-h-[44px]"
