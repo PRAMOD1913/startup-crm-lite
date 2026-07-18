@@ -2,11 +2,18 @@ import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { LayoutDashboard, Users, BarChart2, Sun, Moon, Menu, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { useAuth } from '../context/AuthContext';
 import NotificationBell from './common/NotificationBell';
 
 export default function Sidebar() {
   const { isDarkMode, toggleTheme } = useTheme();
+  const { user, isLoading, logout } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const getInitials = (name) => {
+    if (!name) return 'US';
+    return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+  };
 
   return (
     <>
@@ -44,14 +51,19 @@ export default function Sidebar() {
             <span>{isDarkMode ? 'Light Mode' : 'Dark Mode'}</span>
           </button>
           
-          <div className="flex items-center gap-3 px-4 py-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl mt-auto">
-            <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-sm font-bold text-slate-600 dark:text-slate-300">
-              US
+          <div className="flex flex-col gap-2 px-4 py-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl mt-auto">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-sm font-bold text-slate-600 dark:text-slate-300">
+                {isLoading ? '...' : getInitials(user?.name)}
+              </div>
+              <div className="flex flex-col flex-1 overflow-hidden">
+                <span className="text-sm font-medium text-slate-900 dark:text-slate-200 truncate">{isLoading ? 'Loading...' : user?.name || 'User'}</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 truncate">{isLoading ? '' : user?.email || ''}</span>
+              </div>
             </div>
-            <div className="flex flex-col">
-              <span className="text-sm font-medium text-slate-900 dark:text-slate-200">User</span>
-              <span className="text-xs text-slate-500 dark:text-slate-400">user@startup.com</span>
-            </div>
+            {user && (
+              <button onClick={logout} className="text-xs text-red-500 hover:text-red-600 dark:text-red-400 font-medium text-left mt-1">Logout</button>
+            )}
           </div>
         </div>
       </div>
@@ -138,12 +150,16 @@ export default function Sidebar() {
           </button>
 
           <div className="flex items-center lg:justify-start justify-center gap-3 lg:px-2 py-2 mt-1">
-            <div className="w-10 h-10 lg:w-8 lg:h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300 flex-shrink-0">
-              US
+            <div 
+              className="w-10 h-10 lg:w-8 lg:h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300 flex-shrink-0 cursor-pointer"
+              onClick={user ? logout : undefined}
+              title={user ? "Logout" : ""}
+            >
+              {isLoading ? '...' : getInitials(user?.name)}
             </div>
             <div className="hidden lg:flex flex-col overflow-hidden">
-              <span className="text-sm font-medium text-slate-900 dark:text-slate-200 truncate">User</span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 truncate">user@startup.com</span>
+              <span className="text-sm font-medium text-slate-900 dark:text-slate-200 truncate">{isLoading ? 'Loading...' : user?.name || 'User'}</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 truncate">{isLoading ? '' : user?.email || ''}</span>
             </div>
           </div>
         </div>

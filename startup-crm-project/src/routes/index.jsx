@@ -1,46 +1,71 @@
-import React, { Suspense, lazy } from 'react'; // Import React, Suspense for loading states, and lazy for code splitting
-import { Routes, Route } from 'react-router-dom'; // Import React Router components for route definitions
-import { Loader2 } from 'lucide-react'; // Import a spinner icon for the loading fallback
+import React, { Suspense, lazy } from 'react';
+import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { Loader2 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
-// Lazy load the Dashboard page component to improve initial bundle size
+// Lazy load components
 const Dashboard = lazy(() => import('../pages/Dashboard'));
-
-// Lazy load the Leads page component
 const Leads = lazy(() => import('../pages/Leads'));
-
-// Lazy load the Analytics page component
 const Analytics = lazy(() => import('../pages/Analytics'));
-
-// Lazy load the NotFound page component for unknown routes
 const NotFound = lazy(() => import('../pages/NotFound'));
+const Login = lazy(() => import('../pages/Login'));
+const Register = lazy(() => import('../pages/Register'));
 
-// Define a fallback component to show while lazy-loaded components are fetching
 const PageLoader = () => (
-  // Flex container to center the loading spinner on the page
   <div className="flex h-[80vh] items-center justify-center">
-    {/* Animated spinner icon with Tailwind CSS styling */}
     <Loader2 className="w-10 h-10 animate-spin text-blue-500" />
   </div>
 );
 
-// Define and export the main AppRoutes component
+// Protect routes that require authentication
+const ProtectedRoute = () => {
+  const { token, isLoading } = useAuth();
+  
+  if (isLoading) {
+    return <PageLoader />;
+  }
+
+  // Redirect to login if no token is found
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+  
+  return <Outlet />;
+};
+
+// Redirect to dashboard if user is already authenticated and visits public route (login/register)
+const PublicRoute = () => {
+  const { token, isLoading } = useAuth();
+
+  if (isLoading) {
+    return <PageLoader />;
+  }
+
+  if (token) {
+    return <Navigate to="/" replace />;
+  }
+  
+  return <Outlet />;
+};
+
 export default function AppRoutes() {
-  // Return the JSX containing the route definitions
   return (
-    // Wrap Routes in Suspense, providing the fallback UI during chunk loading
     <Suspense fallback={<PageLoader />}>
-      {/* Container for all application routes */}
       <Routes>
-        {/* Route for the root path (Dashboard) */}
-        <Route path="/" element={<Dashboard />} />
+        {/* Public Routes */}
+        <Route element={<PublicRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+        </Route>
+
+        {/* Protected Routes */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/leads" element={<Leads />} />
+          <Route path="/analytics" element={<Analytics />} />
+        </Route>
         
-        {/* Route for the Lead Management path */}
-        <Route path="/leads" element={<Leads />} />
-        
-        {/* Route for the Analytics path */}
-        <Route path="/analytics" element={<Analytics />} />
-        
-        {/* Catch-all route for any undefined paths, displaying the 404 page */}
+        {/* Catch-all */}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
