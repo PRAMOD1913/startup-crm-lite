@@ -7,12 +7,61 @@
 @theme {
     --font-roboto: "Roboto",sans-serif;
 
-  --color-primary: #2563EB;
-  --color-success: #22C55E;
-  --color-warning: #F59E0B;
-  --color-danger: #EF4444;
-  --color-background: #F8FAFC;
-  --color-card: #FFFFFF;
-  --color-text-dark: #0F172A;
-  --color-text-gray: #64748B;
+  /* Brand Color Overrides mapped to standard Tailwind class names */
+  
+  /* NEUTRAL (Backgrounds, Surfaces, Text, Borders) */
+  --color-slate-50: #F6F7F9;
+  --color-slate-100: #EBEDF0;
+  --color-slate-200: #D4D8DD;
+  --color-slate-300: #BCC3CD;
+  --color-slate-400: #9CA3AF;
+  --color-slate-500: #6B7280;
+  --color-slate-600: #4B5563;
+  --color-slate-700: #334155;
+  --color-slate-800: #1E293B;
+  --color-slate-900: #0F172A;
+
+  --color-gray-50: #F6F7F9;
+  --color-gray-100: #EBEDF0;
+  --color-gray-200: #D4D8DD;
+  --color-gray-300: #BCC3CD;
+  --color-gray-400: #9CA3AF;
+  --color-gray-500: #6B7280;
+  --color-gray-600: #4B5563;
+  --color-gray-700: #334155;
+  --color-gray-800: #1E293B;
+  --color-gray-900: #0F172A;
+
+  /* PRIMARY (Mapped to brand Primary: #374151 / #94A3B8) */
+  --color-blue-50: #F3F4F6;
+  --color-blue-100: #E5E7EB;
+  --color-blue-200: #D1D5DB;
+  --color-blue-300: #9CA3AF;
+  --color-blue-400: #94A3B8;
+  --color-blue-500: #6B7280;
+  --color-blue-600: #374151;
+  --color-blue-700: #1F2937;
+  --color-blue-800: #111827;
+  --color-blue-900: #030712;
+
+  /* SECONDARY (Mapped to brand Secondary: #6B7280 / #CBD5E1) */
+  --color-cyan-300: #CBD5E1;
+  --color-cyan-400: #9CA3AF;
+  --color-cyan-500: #6B7280;
+  --color-cyan-600: #4B5563;
+
+  /* ACCENT (Mapped to brand Accent: #2563EB / #60A5FA) */
+  --color-red-50: #EFF6FF;
+  --color-red-100: #DBEAFE;
+  --color-red-200: #BFDBFE;
+  --color-red-300: #93C5FD;
+  --color-red-400: #60A5FA;
+  --color-red-500: #3B82F6;
+  --color-red-600: #2563EB;
+  --color-red-700: #1D4ED8;
+  --color-red-800: #1E40AF;
+  --color-red-900: #1E3A8A;
+
+  /* WHITE (Surfaces and Text) */
+  --color-white: #F8FAFC;
 }

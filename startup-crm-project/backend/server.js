@@ -11,6 +11,7 @@ import { connectDB } from './config/database.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 import authRoutes from './routes/authRoutes.js';
+import userRoutes from './routes/userRoutes.js';
 import leadRoutes from './routes/leadRoutes.js';
 
 // Load environment variables
@@ -85,6 +86,7 @@ app.get('/api/health', (req, res) => {
 
 // API Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 app.use('/api/leads', leadRoutes);
 
 // Global Error Handler Middleware (MUST be last)

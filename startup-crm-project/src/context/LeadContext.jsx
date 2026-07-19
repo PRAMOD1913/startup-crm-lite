@@ -1,10 +1,12 @@
-import React, { createContext, useState, useContext, useCallback } from 'react';
+import React, { createContext, useState, useContext, useCallback, useEffect } from 'react';
 import leadService from '../services/leadService';
 import toast from 'react-hot-toast';
+import { useAuth } from './AuthContext';
 
 const LeadContext = createContext(null);
 
 export function LeadProvider({ children }) {
+  const { token } = useAuth();
   const [leads, setLeads] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [pagination, setPagination] = useState({
@@ -35,6 +37,16 @@ export function LeadProvider({ children }) {
       setIsLoading(false);
     }
   }, []);
+
+  // Fetch leads automatically when token is present (user is logged in)
+  useEffect(() => {
+    if (token) {
+      fetchLeads();
+    } else {
+      setLeads([]);
+      setPagination({ total: 0, page: 1, limit: 20, pages: 1 });
+    }
+  }, [token, fetchLeads]);
 
   /**
    * Adds a new lead.

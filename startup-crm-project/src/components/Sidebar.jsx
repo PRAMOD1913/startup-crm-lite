@@ -1,14 +1,52 @@
-import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Users, BarChart2, Sun, Moon, Menu, X } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { LayoutDashboard, Users, BarChart2, Sun, Moon, Menu, X, Settings, User as UserIcon, LogOut } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import NotificationBell from './common/NotificationBell';
+import LogoutConfirmModal from './common/LogoutConfirmModal';
 
 export default function Sidebar() {
   const { isDarkMode, toggleTheme } = useTheme();
   const { user, isLoading, logout } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+  const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
+  
+  const navigate = useNavigate();
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsProfileDropdownOpen(false);
+      }
+    };
+    
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        setIsProfileDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
+
+  const handleLogoutClick = () => {
+    setIsProfileDropdownOpen(false);
+    setIsMobileMenuOpen(false);
+    setIsLogoutModalOpen(true);
+  };
+
+  const handleLogoutConfirm = () => {
+    logout();
+    navigate('/login', { replace: true });
+  };
 
   const getInitials = (name) => {
     if (!name) return 'US';
@@ -62,7 +100,7 @@ export default function Sidebar() {
               </div>
             </div>
             {user && (
-              <button onClick={logout} className="text-xs text-red-500 hover:text-red-600 dark:text-red-400 font-medium text-left mt-1">Logout</button>
+              <button onClick={handleLogoutClick} className="text-xs text-red-500 hover:text-red-600 dark:text-red-400 font-medium text-left mt-1">Logout</button>
             )}
           </div>
         </div>
@@ -149,21 +187,52 @@ export default function Sidebar() {
             <span className="hidden lg:block">{isDarkMode ? 'Light Mode' : 'Dark Mode'}</span>
           </button>
 
-          <div className="flex items-center lg:justify-start justify-center gap-3 lg:px-2 py-2 mt-1">
+          <div className="relative" ref={dropdownRef}>
             <div 
-              className="w-10 h-10 lg:w-8 lg:h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300 flex-shrink-0 cursor-pointer"
-              onClick={user ? logout : undefined}
-              title={user ? "Logout" : ""}
+              className={`flex items-center lg:justify-start justify-center gap-3 lg:px-2 py-2 mt-1 rounded-xl cursor-pointer transition-colors ${isProfileDropdownOpen ? 'bg-slate-100 dark:bg-slate-800' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'}`}
+              onClick={() => user && setIsProfileDropdownOpen(!isProfileDropdownOpen)}
             >
-              {isLoading ? '...' : getInitials(user?.name)}
+              <div className="w-10 h-10 lg:w-8 lg:h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300 flex-shrink-0">
+                {isLoading ? '...' : getInitials(user?.name)}
+              </div>
+              <div className="hidden lg:flex flex-col overflow-hidden">
+                <span className="text-sm font-medium text-slate-900 dark:text-slate-200 truncate">{isLoading ? 'Loading...' : user?.name || 'User'}</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 truncate">{isLoading ? '' : user?.email || ''}</span>
+              </div>
             </div>
-            <div className="hidden lg:flex flex-col overflow-hidden">
-              <span className="text-sm font-medium text-slate-900 dark:text-slate-200 truncate">{isLoading ? 'Loading...' : user?.name || 'User'}</span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 truncate">{isLoading ? '' : user?.email || ''}</span>
-            </div>
+
+            {/* Profile Dropdown */}
+            {isProfileDropdownOpen && user && (
+              <div className="absolute bottom-full left-0 mb-2 w-full lg:w-48 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden transform transition-all origin-bottom-left z-50">
+                <div className="p-1">
+                  <NavLink 
+                    to="/profile"
+                    onClick={() => setIsProfileDropdownOpen(false)}
+                    className="flex items-center gap-2 w-full px-3 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
+                  >
+                    <UserIcon className="w-4 h-4" />
+                    <span>My Profile</span>
+                  </NavLink>
+                  <div className="h-px bg-slate-200 dark:bg-slate-700 my-1 mx-2" />
+                  <button 
+                    onClick={handleLogoutClick}
+                    className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span>Logout</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </aside>
+      
+      <LogoutConfirmModal 
+        isOpen={isLogoutModalOpen} 
+        onConfirm={handleLogoutConfirm} 
+        onCancel={() => setIsLogoutModalOpen(false)} 
+      />
     </>
   );
 }

@@ -42,6 +42,14 @@ const userSchema = new mongoose.Schema(
       },
     },
     /**
+     * The user's phone number.
+     */
+    phoneNumber: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    /**
      * The user's password (hashed in DB).
      */
     password: {
