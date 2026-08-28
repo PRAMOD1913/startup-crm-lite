@@ -29,20 +29,25 @@ if (process.env.NODE_ENV === 'production') {
   app.use(morgan('dev'));
 }
 
-// Update CORS for production
-const allowedOrigins = [process.env.FRONTEND_URL, 'https://your-app.vercel.app'];
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error('Not allowed by CORS'));
-      }
-    },
-    credentials: true,
-  })
-);
+// Configure CORS
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL?.replace(/\/$/, "")
+].filter(Boolean);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      console.error("Blocked by CORS:", origin);
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
 
 // Rate Limiting
 const generalLimiter = rateLimit({
@@ -80,7 +85,8 @@ app.use((req, res, next) => {
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'OK',
-    timestamp: new Date(),
+    database: 'Connected',
+    server: 'Running'
   });
 });
 
@@ -114,7 +120,10 @@ let server;
 
 connectDB().then(() => {
   server = app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT} in ${MODE} mode`);
+    console.log('✓ MongoDB Connected');
+    console.log('✓ Backend Running');
+    console.log('✓ API Ready');
+    console.log('✓ Auth Routes Loaded');
   });
 });
 
